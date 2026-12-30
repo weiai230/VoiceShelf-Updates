@@ -1,0 +1,13 @@
+name: Android release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ready:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify the default branch after publishing a stable release
+        run: echo 'The default branch will verify the latest signed Android files.'
